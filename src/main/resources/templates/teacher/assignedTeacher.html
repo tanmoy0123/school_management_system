@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Teacher Assignments</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <div class="main_container">
+        <div class="col-md-12">
+            <div class="right_col" role="main">
+                <div class="col-12">
+                    <div class="x_panel">
+                        <div class="x_title">
+                            <h2><b>Teacher Assignments</b></h2>
+                            <div style="text-align: right;">
+                                <a th:href="@{/teacher/assignment}" class="btn btn-outline-success btn-sm">Assign Teacher</a>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+
+                        <div class="x_content">
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Teacher Name</th>
+                                        <th>Assigned Class</th>
+                                        <th>Assigned Section</th>
+                                        <th>Course</th>
+                                        <th>Action</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr th:each="assignment, iterStat : ${assignments}">
+                                        <td th:text="${assignment.id}"></td>
+                                        <td th:text="${assignment.teacher.name}"></td>
+                                        <td th:text="${assignment.classWiseSections.classes.className}"></td>
+                                        <td th:text="${assignment.classWiseSections.sections.sectionName}"></td>
+                                        <td th:text="${assignment.classWiseCourse.courses.courseName}"></td>
+                                        <td>
+                                            <a th:href="@{/teacher/edit-assignment/{id}(id=${assignment.id})}" class="btn btn-primary btn-sm">Edit</a>
+                                            <a th:href="@{/teacher/delete-assignment/{id}(id=${assignment.id})}" class="btn btn-danger btn-sm">Delete</a>
+                                        </td>
+                                    </tr>
+                                    <tr th:if="${assignments == null || assignments.isEmpty()}">
+                                        <td colspan="5" class="text-center">No teacher assignments found</td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <p>Showing 1 to <span th:text="${assignments.size()}"></span> of <span th:text="${assignments.size()}"></span> entries</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

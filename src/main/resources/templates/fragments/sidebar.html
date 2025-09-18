@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<body>
+<div th:fragment="sidebar" class="col-md-3 left_col menu_fixed">
+    <div class="left_col scroll-view">
+        <div class="navbar nav_title"> <!__ removed the style file 01/28/2025 __>
+
+            <a href="#" th:href="@{/}" class="site_title"> <!__ removed the style file 01/28/2025 __>
+<!--                <img src="/images/logo.PNG" class="img-circle profile_img" alt="">-->
+                <span>SCM</span>
+            </a>
+
+        </div>
+
+        <div class="clearfix"></div>
+
+        <br/>
+
+        <!-- sidebar menu -->
+        <div id="sidebar-menu" class="main_menu_side hidden-print main_menu">
+            <div class="menu_section">
+                <ul class="nav side-menu">
+                    <!-- Dashboard & Common Settings menu -->
+                    <li><a href="#" th:href="@{/}"><i class="fa fa-tachometer"></i>Dashboard</a></li>
+                    <!-- 01/29/2025 -->
+
+
+                    <li class="side_menu_item" > <!-- 01/29/2025 -->
+                        <a class="common-link"> <!-- class added 01/30/2025 -->
+                            <span class="left"><i class="fa fa-gears"></i> Common Settings</span> <span
+                                    class="fa fa-chevron-down"></span>
+                        </a> <!-- 01/29/2025 -->
+                        <ul class="nav child_menu">
+                            <li><a th:href="@{/student/index}"><i class="fa fa-eye"></i> Admission</a></li>
+                            <li><a th:href="@{/student/admission}"><i class="fa fa-eye"></i> Admission</a></li>
+                            <li><a th:href="@{/student/classRoutine}"><i class="fa fa-plus"></i> Class Routine</a></li>
+                            <li><a th:href="@{/student/idCard}"><i class="fa fa-plus"></i> ID Card</a></li>
+                            <li><a th:href="@{/student/notice}"><i class="fa fa-plus"></i> Notice</a></li>
+                            <li><a th:href="@{/student/manage}"><i class="fa fa-plus"></i> Class And Sections</a></li>
+                            <li><a th:href="@{/student/course}"><i class="fa fa-plus"></i> Class And Courses</a></li>
+
+
+                        </ul>
+                    </li>
+
+
+                    <!-- 11-02-2025 -->
+                    <!-- Employee Setup Menu -->
+                    <li class="side_menu_item" > <!-- 01/29/2025 -->
+                        <a class="employee-link"> <!-- class added 01/30/2025 -->
+                            <span class="left"><i class="fa fa-edit"></i>Teacher</span> <span
+                                    class="fa fa-chevron-down"></span>
+                        </a> <!-- 01/29/2025 -->
+                        <ul class="nav child_menu">
+                            <li>
+                                <a th:href="@{/teacher/create}">
+                                    <i class="fa fa-eye"></i> Enrollment
+                                </a>
+                            </li>
+                            <li>
+                                <a th:href="@{/teacher/list}">
+                                    <i class="fa fa-list"></i> Teacher List
+                                </a>
+                            </li>
+
+                            <!-- 17/02/25-->
+
+                            <li>
+                                <a th:href="@{/teacher/assign}">
+                                    <i class="fa fa-list"></i> Assign Teacher
+                                </a>
+                            </li>
+
+
+                            <!-- removed icon 01/30/2025 -->
+                        </ul>
+                    </li>
+
+                    <!--sec:authorize="hasRole('USER')"-->
+                    <!-- Attendance Management Menu -->
+                    <li class="side_menu_item"> <!-- 01/29/2025 -->
+                        <a class="attendance-link"> <!-- class added 01/30/2025 -->
+                            <span class="left"><i class="fa fa-calendar-check-o"></i> Student </span> <span
+                                    class="fa fa-chevron-down"></span> <!-- 01/30/2025 -->
+                        </a> <!-- 01/29/2025 -->
+                        <ul class="nav child_menu">
+                            <li>
+                                <a th:href="@{/student/create}">
+                                    <i class="fa fa-eye"></i> Enrollment
+                                </a>
+                            </li>
+                            <li>
+                                <a th:href="@{/student/list}">
+                                    <i class="fa fa-list"></i> Student List
+                                </a>
+                            </li>
+
+                            <li>
+                                <a th:href="@{/student/assignSubject}">
+                                    <i class="fa fa-list"></i> Assign subject
+                                </a>
+                            </li>
+
+<!--                            <li>-->
+<!--                                <a th:href="@{/student/createSection}">-->
+<!--                                    <i class="fa fa-list"></i> Add Section-->
+<!--                                </a>-->
+<!--                            </li>-->
+<!--                            <li>-->
+<!--                                <a th:href="@{/student/createClass}">-->
+<!--                                    <i class="fa fa-list"></i> Add Class-->
+<!--                                </a>-->
+<!--                            </li>-->
+                        </ul>
+                    </li>
+                    <!-- 11-02-2025 -->
+
+                    <!-- Employee Setup Menu -->
+                    <!-- Payroll Management Menu -->
+                    <li class="side_menu_item"> <!-- 01/29/2025 -->
+                        <a class="payroll-link"> <!-- class added 01/30/2025 -->
+                            <span class="left"><i class="fa fa-money"></i> Student ID</span> <span
+                                    class="fa fa-chevron-down"></span>
+                        </a> <!-- 01/29/2025 -->
+                        <ul class="nav child_menu">
+                            <li><a href="#" th:href="@{/student/id}"> Student ID</a></li>
+                            <!-- removed icon 01/30/2025 -->
+                            <li><a href="#" th:href="@{/student/id}"> Student ID</a></li>
+                            <!-- removed icon 01/30/2025 -->
+                            <li><a href="#" th:href="@{/student/id}"> Student ID</a></li>
+                            <!-- removed icon 01/30/2025 -->
+                        </ul>
+                    </li>
+
+                    <!-- Leave Management Menu -->
+                    <li class="side_menu_item"> <!-- 01/29/2025 -->
+                        <a class="leave-link"> <!-- class added 01/30/2025 -->
+                            <span class="left"><i class="fa fa-plane"></i> Leave Management </span> <span
+                                    class="fa fa-chevron-down"></span>
+                        </a> <!-- 01/29/2025 -->
+                        <ul class="nav child_menu">
+                            <li><a href="#" th:href="@{/student/apply}"> Apply Leave</a></li>
+                            <!-- removed icon 01/30/2025 -->
+                            <li><a href="#" th:href="@{/student/history}"> Leave History</a></li>
+                            <!-- removed icon 01/30/2025 -->
+                            <li><a href="#" th:href="@{/student/approval}"> Approve Leaves</a></li>
+                            <!-- removed icon 01/30/2025 -->
+                        </ul>
+                    </li>
+
+                    <!-- Performance Management Menu -->
+                    <li class="side_menu_item"> <!-- 01/29/2025 -->
+                        <a class="perfomance-link"> <!-- class added 01/30/2025 -->
+                            <span class="left"><i class="fa fa-line-chart"></i> Performance </span> <span
+                                    class="fa fa-chevron-down"></span> <!-- 01/30/2025 -->
+                        </a> <!-- 01/29/2025 -->
+                        <ul class="nav child_menu">
+                            <li><a href="#" th:href="@{/performance/review}"> Performance Reviews</a></li>
+                            <!-- removed icon 01/30/2025 -->
+                            <li><a href="#" th:href="@{/performance/goals}"> Set Goals</a></li>
+                            <!-- removed icon 01/30/2025 -->
+                        </ul>
+                    </li>
+
+                    <!-- Reports Menu -->
+                    <li class="side_menu_item"> <!-- 01/29/2025 -->
+                        <a class="report-link"> <!-- class added 01/30/2025 -->
+                            <span class="left"><i class="fa fa-file"></i> Reports </span> <span
+                                    class="fa fa-chevron-down"></span>
+                        </a> <!-- 01/29/2025 -->
+                        <ul class="nav child_menu">
+                            <li><a href="#" th:href="@{/reports/employee}"> Employee Reports</a></li>
+                            <!-- removed icon 01/30/2025 -->
+                            <li><a href="#" th:href="@{/reports/payroll}"> Payroll Reports</a></li>
+                            <!-- removed icon 01/30/2025 -->
+                            <li><a href="#" th:href="@{/reports/attendance}"> Attendance Reports</a></li>
+                            <!-- removed icon 01/30/2025 -->
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!-- /sidebar menu -->
+    </div>
+</div>
+</body>
+</html>

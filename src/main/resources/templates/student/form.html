@@ -1,0 +1,158 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Form</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <div class="main_container">
+        <div class="col-md-12">
+            <div class="right_col" role="main">
+                <div class="col-12">
+                    <div class="x_panel">
+                        <div class="x_title">
+                            <h2><b>Enroll Student</b></h2>
+                            <div style="text-align: right;">
+                                <a th:href="@{/student/list}" class="btn btn-outline-success btn-sm"> Student Lists</a>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+
+                        <form th:action="@{/student/save}" method="post" th:object="${student}" id="studentForm"
+                              enctype="multipart/form-data">
+                            <input type="hidden" name="activeStatus" value="1"/>
+                            <div class="form-group col-md-12">
+                                <div class="row">
+
+                                    <!-- Class Dropdown -->
+                                    <div class="form-group col-md-4">
+                                        <label for="classCode" class="form-label">Class</label>
+                                        <select th:field="*{classCode}" class="form-control" id="classCode" required>
+                                            <option value="">Select Class</option>
+                                            <option th:each="class:${classes}"
+                                                    th:value="${class.className}"
+                                                    th:text="${class.className}">
+                                            </option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Section Dropdown -->
+                                    <div class="form-group col-md-4">
+                                        <label for="sectionCode" class="form-label">Section</label>
+                                        <select th:field="*{sectionCode}" class="form-control" id="sectionCode" required>
+                                            <option value="">Select Section</option>
+                                            <option th:each="section:${sections}"
+                                                    th:value="${section.sectionCode}"
+                                                    th:text="${section.sectionName}">
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Rest of the Input Fields -->
+                            <div class="form-group col-md-12">
+                                <div class="row">
+                                    <!-- Name Field -->
+                                    <div class="form-group col-md-4">
+                                        <label for="name" class="form-label">Name</label>
+                                        <input type="text" th:field="*{name}" class="form-control" id="name">
+                                    </div>
+
+                                    <!-- Email Field -->
+                                    <div class="form-group col-md-4">
+                                        <label for="email" class="form-label">Email ID</label>
+                                        <input type="email" th:field="*{email}" class="form-control" id="email">
+                                    </div>
+
+                                    <!-- Father's Name Field -->
+                                    <div class="form-group col-md-4">
+                                        <label for="exampleFathersName" class="form-label">Father's Name</label>
+                                        <input type="text" th:field="*{fathersName}" class="form-control"
+                                               id="exampleFathersName">
+                                    </div>
+
+                                    <!-- Mother's Name Field -->
+                                    <div class="form-group col-md-4">
+                                        <label for="exampleMothersName" class="form-label">Mother's Name</label>
+                                        <input type="text" th:field="*{mothersName}" class="form-control"
+                                               id="exampleMothersName">
+                                    </div>
+
+                                    <!-- Guardian Contact Field -->
+                                    <div class="form-group col-md-4">
+                                        <label for="exampleContact" class="form-label">Guardian Contact</label>
+                                        <input type="text" th:field="*{guardianContact}" class="form-control"
+                                               id="exampleContact">
+                                    </div>
+
+                                    <!-- Gender Field -->
+                                    <div class="form-group col-md-4">
+                                        <label for="exampleGender" class="form-label">Gender</label>
+                                        <input type="text" th:field="*{gender}" class="form-control" id="exampleGender">
+                                    </div>
+
+                                    <!-- Date of Birth Field -->
+                                    <div class="form-group col-md-4">
+                                        <label for="exampleDob" class="form-label">Date Of Birth</label>
+                                        <input type="text" th:field="*{dob}" class="form-control" id="exampleDob">
+                                    </div>
+
+                                    <!-- Blood Group Field -->
+                                    <div class="form-group col-md-4">
+                                        <label for="exampleBloodGroup" class="form-label">Blood Group</label>
+                                        <input type="text" th:field="*{bloodGroup}" class="form-control"
+                                               id="exampleBloodGroup">
+                                    </div>
+
+                                    <!-- Address Field -->
+                                    <div class="form-group col-md-4">
+                                        <label for="exampleAddress" class="form-label">Address</label>
+                                        <input type="text" th:field="*{address}" class="form-control"
+                                               id="exampleAddress">
+                                    </div>
+
+                                    <!-- Student Photo -->
+                                    <div class="form-group col-md-4">
+                                        <label for="photo" class="form-label">Student Photo</label>
+                                        <input type="file" name="photo" class="form-control" id="photo">
+                                    </div>
+
+                                    <!-- Document Type Dropdown -->
+                                    <div class="form-group col-md-4">
+                                        <label for="documentType" class="form-label">Document Type</label>
+                                        <select name="documentType" class="form-control" id="documentType" required>
+                                            <option value="">Select Document Type</option>
+                                            <option value="NID">NID</option>
+                                            <option value="BirthCertificate">Birth Certificate</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Document Upload -->
+                                    <div class="form-group col-md-4">
+                                        <label for="document" class="form-label">Document</label>
+                                        <input type="file" name="document" class="form-control" id="document">
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

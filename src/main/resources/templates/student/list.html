@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+  <meta charset="UTF-8">
+  <title>Student List</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+  <div class="main_container">
+    <div class="col-md-12">
+      <div class="right_col" role="main">
+        <div class="col-12">
+          <div class="x_panel">
+            <div class="x_title">
+              <h2><b>Student List</b></h2>
+              <div style="text-align: right;">
+                <a th:href="@{/student/create}" class="btn btn-outline-success btn-sm">Enroll Student</a>
+              </div>
+              <div class="clearfix"></div>
+            </div>
+
+            <div class="x_content">
+              <div class="table-responsive">
+                <table class="table table-bordered">
+                  <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Class</th>
+                    <th>Section</th>
+                    <th>Email</th>
+                    <th>Father's Name</th>
+                    <th>Mother's Name</th>
+                    <th>Guardian Contact</th>
+                    <th>Gender</th>
+                    <th>DOB</th>
+                    <th>Blood Group</th>
+                    <th>Address</th>
+                    <th>Photo</th>
+                    <th>Action</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  <tr th:each="stu, iterStat : ${studList}">
+                    <td th:text="${stu.id}"></td>
+                    <td th:text="${stu.name}"></td>
+                    <td th:text="${stu.classCode}"></td>
+                    <td th:text="${stu.sectionCode}"></td>
+                    <td th:text="${stu.email}"></td>
+                    <td th:text="${stu.fathersName}"></td>
+                    <td th:text="${stu.mothersName}"></td>
+                    <td th:text="${stu.guardianContact}"></td>
+                    <td th:text="${stu.gender}"></td>
+                    <td th:text="${stu.dob}"></td>
+                    <td th:text="${stu.bloodGroup}"></td>
+                    <td th:text="${stu.address}"></td>
+                    <td th:text="${stu.photoUrl}"></td>
+                    <td>
+                      <a th:href="@{/student/edit/{id}(id=${stu.id})}" class="btn btn-primary btn-sm">Edit</a>
+                      <a th:href="@{/student/delete/{id}(id=${stu.id})}" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                  </tr>
+                  <tr th:if="${studList == null || studList.isEmpty()}">
+                    <td colspan="14" class="text-center">No data available in table</td>
+                  </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <p>Showing 1 to <span th:text="${studList.size()}"></span> of <span th:text="${studList.size()}"></span> entries</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

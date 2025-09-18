@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+  <title>Teacher List</title>
+</head>
+<body>
+<div layout:fragment="content">
+  <div class="main_container">
+    <div class="col-md-12">
+      <div class="right_col" role="main">
+        <div class="col-12">
+          <div class="x_panel">
+            <div class="x_title">
+              <h2><b>Teacher List</b></h2>
+              <div style="text-align: right;">
+                <a th:href="@{/teacher/create}" class="btn btn-outline-success btn-sm">Enroll Teacher</a>
+
+              </div>
+              <div class="clearfix"></div>
+            </div>
+
+            <div class="x_content">
+              <div class="table-responsive">
+                <table class="table table-bordered">
+                  <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Father's Name</th>
+                    <th>Mother's Name</th>
+                    <th>Phone Number</th>
+                    <th>Age</th>
+                    <th>Academic Background</th>
+                    <th>Nationality</th>
+                    <th>Religion</th>
+                    <th>Date of Birth</th>
+                    <th>Action</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  <tr th:each="teacher, iterStat : ${teachers}">
+                    <td th:text="${teacher.id}"></td>
+                    <td th:text="${teacher.name}"></td>
+                    <td th:text="${teacher.email}"></td>
+                    <td th:text="${teacher.fathersName}"></td>
+                    <td th:text="${teacher.mothersName}"></td>
+                    <td th:text="${teacher.phoneNumber}"></td>
+                    <td th:text="${teacher.age}"></td>
+                    <td th:text="${teacher.academicBackground}"></td>
+                    <td th:text="${teacher.nationality}"></td>
+                    <td th:text="${teacher.religion}"></td>
+                    <td th:text="${teacher.dob}"></td>
+                    <td>
+                      <a th:href="@{/teacher/edit/{id}(id=${teacher.id})}" class="btn btn-primary btn-sm">Edit</a>
+                      <a th:href="@{/teacher/delete/{id}(id=${teacher.id})}" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                  </tr>
+                  <tr th:if="${teachers == null}">
+                    <td colspan="13" class="text-center">No data available in table</td>
+                  </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <p>Showing 1 to <span th:text="${teachers.size()}"></span> of <span th:text="${teachers.size()}"></span> entries</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
